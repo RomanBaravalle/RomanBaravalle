@@ -25,7 +25,7 @@ permalink: /
 
 <div class="section bg-offset">
   <div class="container">
-    <h2 class="fold-heading">Recording the brain is easy. Proving what a drug does to it is not.</h2>
+    <h2 class="fold-heading">From brain recordings to drug proof.</h2>
     <p class="fold-lead">If you run trials or care for patients with neurological conditions, this may sound familiar:</p>
 
     <ul class="problem-list">
