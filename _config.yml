@@ -29,6 +29,7 @@ defaults:
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 # Navigation Bar Links
 header_pages:

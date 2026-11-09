@@ -1,5 +1,8 @@
 ---
 layout: default
+permalink: /about/
+redirect_from:
+  - /about.html
 title: About Me
 description: Roman Baravalle is a neuroscientist specializing in clinical EEG, measuring how the brain changes in Parkinson's disease and cognitive decline.
 tags:
