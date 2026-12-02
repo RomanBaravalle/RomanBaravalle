@@ -13,6 +13,10 @@ tags:
   - Computational modelling
   - Computational neuroscience
   - Course
+signup_heading: Join the waitlist
+signup_text: "The course is in the works. Leave your email and you’ll be the first to know when enrollment opens. No spam, just a heads-up when there’s news."
+signup_subject: "Waitlist: Digital Twins in Biotech"
+signup_tag: digital-twins-in-biotech
 ---
 
 <div class="hero">
@@ -31,11 +35,5 @@ tags:
     <p>You saw a LinkedIn post from a colleague about a cool new method, one you wish you had created. Things are moving so fast that it feels overwhelming, and you start to worry that your skills, and your job, are becoming obsolete.</p>
     <p>I’ve been there (I’m there a lot of the time), and I’m here to help you navigate these fast-moving times.</p>
     <p><strong>This course gives you the basics of digital twins, so you can start trying out and developing your own methods, and be the one wowing all your LinkedIn contacts.</strong></p>
-  </div>
-</div>
-
-<div class="section bg-offset">
-  <div class="container">
-    {% include mailing-list.html heading="Join the waitlist" text="The course is in the works. Leave your email and you’ll be the first to know when enrollment opens. No spam, just a heads-up when there’s news." subject="Waitlist: Digital Twins in Biotech" tag="digital-twins-in-biotech" %}
   </div>
 </div>

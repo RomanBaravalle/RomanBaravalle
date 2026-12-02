@@ -248,6 +248,14 @@
 
 {{ content }}
 
+{% unless page.signup == false %}
+<div class="section bg-offset">
+  <div class="container">
+    {% include mailing-list.html heading=page.signup_heading text=page.signup_text subject=page.signup_subject tag=page.signup_tag %}
+  </div>
+</div>
+{% endunless %}
+
 <footer>
   <div class="container">
     <div class="grid-3">

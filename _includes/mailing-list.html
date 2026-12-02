@@ -15,8 +15,8 @@
   <form class="signup-form" action="{{ ml.action }}" method="post" target="signup-frame"
         onsubmit="var f=this; setTimeout(function(){ f.hidden=true; f.nextElementSibling.hidden=false; }, 300);">
     {% if ml.name_field and ml.name_field != "" %}
-    <label for="signup-name" class="visually-hidden">First name</label>
-    <input id="signup-name" type="text" name="{{ ml.name_field }}" placeholder="First name" autocomplete="given-name">
+    <label for="signup-name" class="visually-hidden">Name</label>
+    <input id="signup-name" type="text" name="{{ ml.name_field }}" placeholder="Name" autocomplete="name" required>
     {% endif %}
     <label for="signup-email" class="visually-hidden">Email address</label>
     <input id="signup-email" type="email" name="{{ ml.email_field }}" placeholder="you@example.com" autocomplete="email" required

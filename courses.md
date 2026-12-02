@@ -8,6 +8,7 @@ tags:
   - Biotech
   - Computational neuroscience
   - Courses
+signup_text: "Get an email when a new course opens for enrollment. No spam, just a heads-up when there’s news."
 ---
 
 <div class="section">
@@ -26,11 +27,5 @@ tags:
       </div>
       {% endfor %}
     </div>
-  </div>
-</div>
-
-<div class="section bg-offset">
-  <div class="container">
-    {% include mailing-list.html text="Get an email when a new course opens for enrollment. No spam, just a heads-up when there’s news." %}
   </div>
 </div>
