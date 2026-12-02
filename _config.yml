@@ -35,6 +35,19 @@ plugins:
 header_pages:
   - about.md
   - portfolio.md
+  - courses.md
+
+# Mailing list (Courses page), backed by a Google Form. Responses land in the
+# form's Google Sheet. While `action` is empty, visitors join by email instead.
+#   action:      https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
+#   email_field: entry.<number> of the form's "Email" question
+#   name_field:  entry.<number> of the form's "Name" question (optional)
+#   tag_field:   entry.<number> of the form's "Source" question (optional, leave "" if none)
+mailing_list:
+  action: "https://docs.google.com/forms/d/e/1FAIpQLScwVtQeXG5ZxQ-6TAXFTL7pBblTbH48tgETb_zfu9FMGdYlvA/formResponse"
+  email_field: "entry.789359979"
+  name_field: ""   # entry.<number> of the form's "Name" question; empty hides the name box
+  tag_field: ""
 
 exclude:
   - "about(1).md"

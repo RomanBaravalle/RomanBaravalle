@@ -1,0 +1,31 @@
+{% comment %}
+  Mailing-list signup. Set `mailing_list.action` in _config.yml to your provider's
+  form URL (a Google Form's formResponse URL, or Buttondown, MailerLite...) to switch on the form.
+  Until then, visitors join by email.
+{% endcomment %}
+{% assign ml = site.mailing_list %}
+{% assign ml_heading = include.heading | default: "Join the mailing list" %}
+{% assign ml_text = include.text | default: "Be the first to hear when enrollment opens, plus new courses and resources. No spam, just a heads-up when there’s news." %}
+{% assign ml_subject = include.subject | default: "Join the mailing list" %}
+<div class="signup" id="join">
+  <h2 class="fold-heading">{{ ml_heading }}</h2>
+  <p class="fold-lead">{{ ml_text }}</p>
+  {% if ml.action and ml.action != "" %}
+  <iframe name="signup-frame" title="Signup" hidden></iframe>
+  <form class="signup-form" action="{{ ml.action }}" method="post" target="signup-frame"
+        onsubmit="var f=this; setTimeout(function(){ f.hidden=true; f.nextElementSibling.hidden=false; }, 300);">
+    {% if ml.name_field and ml.name_field != "" %}
+    <label for="signup-name" class="visually-hidden">First name</label>
+    <input id="signup-name" type="text" name="{{ ml.name_field }}" placeholder="First name" autocomplete="given-name">
+    {% endif %}
+    <label for="signup-email" class="visually-hidden">Email address</label>
+    <input id="signup-email" type="email" name="{{ ml.email_field }}" placeholder="you@example.com" autocomplete="email" required
+           pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Please enter a valid email, like you@example.com">
+    {% if include.tag and ml.tag_field and ml.tag_field != "" %}<input type="hidden" name="{{ ml.tag_field }}" value="{{ include.tag }}">{% endif %}
+    <button type="submit">Join the list</button>
+  </form>
+  <p class="fold-lead signup-thanks" hidden><strong>Thanks, you’re on the list!</strong> I’ll email you when there’s news.</p>
+  {% else %}
+  <a class="signup-button" href="mailto:{{ site.email }}?subject={{ ml_subject | uri_escape }}">Join the list by email</a>
+  {% endif %}
+</div>
