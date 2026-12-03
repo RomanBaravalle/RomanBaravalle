@@ -13,7 +13,7 @@ tags:
 <div class="section">
   <div class="container">
     <h2 style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 20px;">Courses</h2>
-    <p class="fold-lead">Practical courses to help scientists keep up with the methods that are changing biotech, and start building their own.</p>
+    <p class="fold-lead">Practical courses to help professionals keep up with the methods that are changing biotech, and start building their own.</p>
 
     <div class="grid-3" style="margin-top: 40px;">
       {% assign courses = site.pages | where: "course", true | sort: "order" %}
