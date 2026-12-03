@@ -4,9 +4,9 @@
   Until then, visitors join by email.
 {% endcomment %}
 {% assign ml = site.mailing_list %}
-{% assign ml_heading = include.heading | default: "Join the mailing list" %}
-{% assign ml_text = include.text | default: "Be the first to hear when enrollment opens, plus new courses and resources. No spam, just a heads-up when there’s news." %}
-{% assign ml_subject = include.subject | default: "Join the mailing list" %}
+{% assign ml_heading = include.heading | default: "Don’t just scroll past the next breakthrough. Build it." %}
+{% assign ml_text = include.text | default: "My upcoming course, <a href='/courses/digital-twins-in-biotech/'>Digital Twins in Biotech</a>, gives you the basics to start developing your own methods. Join the waitlist to be first in line when enrollment opens." %}
+{% assign ml_subject = include.subject | default: "Waitlist: Digital Twins in Biotech" %}
 <div class="signup" id="join">
   <h2 class="fold-heading">{{ ml_heading }}</h2>
   <p class="fold-lead">{{ ml_text }}</p>
@@ -22,10 +22,10 @@
     <input id="signup-email" type="email" name="{{ ml.email_field }}" placeholder="you@example.com" autocomplete="email" required
            pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Please enter a valid email, like you@example.com">
     {% if include.tag and ml.tag_field and ml.tag_field != "" %}<input type="hidden" name="{{ ml.tag_field }}" value="{{ include.tag }}">{% endif %}
-    <button type="submit">Join the list</button>
+    <button type="submit">Join the waitlist</button>
   </form>
-  <p class="fold-lead signup-thanks" hidden><strong>Thanks, you’re on the list!</strong> I’ll email you when there’s news.</p>
+  <p class="fold-lead signup-thanks" hidden><strong>You’re on the waitlist!</strong> I’ll email you as soon as enrollment opens.</p>
   {% else %}
-  <a class="signup-button" href="mailto:{{ site.email }}?subject={{ ml_subject | uri_escape }}">Join the list by email</a>
+  <a class="signup-button" href="mailto:{{ site.email }}?subject={{ ml_subject | uri_escape }}">Join the waitlist by email</a>
   {% endif %}
 </div>

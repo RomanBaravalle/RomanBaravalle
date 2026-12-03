@@ -8,7 +8,6 @@ tags:
   - Biotech
   - Computational neuroscience
   - Courses
-signup_text: "Get an email when a new course opens for enrollment. No spam, just a heads-up when there’s news."
 ---
 
 <div class="section">
