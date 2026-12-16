@@ -34,8 +34,7 @@ signup_tag: digital-twins-in-biotech
     <h2 class="fold-heading">Be the one making the cool discoveries</h2>
     <p>You saw a LinkedIn post from a colleague about a cool new method, one you wish you had created. Things are moving so fast that it feels overwhelming, and you start to worry that your skills, and your job, are becoming obsolete.</p>
     <p>I’ve been there (I’m there a lot of the time), and I’m here to help you navigate these fast-moving times.</p>
-    <p><strong>This course gives you the basics of digital twins, so you can start trying out and developing your own methods, and be the one wowing all your LinkedIn contacts.</strong></p>
-    <p>This course covers the following topics:</p>
+    <p><strong>This course gives you the basics of digital twins, so you can start trying out and developing your own methods, and be the one wowing all your LinkedIn contacts.</strong> This course covers the following topics:</p>
     <ol class="steps">
       <li>What digital twins are. History, misconceptions and future of digital twins</li>
       <li>Digital twins of proteins and genomes</li>
