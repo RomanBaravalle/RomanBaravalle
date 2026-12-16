@@ -37,3 +37,17 @@ signup_tag: digital-twins-in-biotech
     <p><strong>This course gives you the basics of digital twins, so you can start trying out and developing your own methods, and be the one wowing all your LinkedIn contacts.</strong></p>
   </div>
 </div>
+
+<div class="section bg-offset">
+  <div class="container case-study">
+    <h2 class="fold-heading">From the basics to the clinic</h2>
+    <p class="fold-lead">The course starts with what digital twins are and builds up to how they are used in research and clinical practice today.</p>
+    <ol class="steps">
+      <li><strong>What digital twins are.</strong> Their history, common misconceptions, and where the field is heading.</li>
+      <li><strong>Digital twins of proteins and genomes.</strong></li>
+      <li><strong>Digital twins in neuroscience.</strong></li>
+      <li><strong>Digital twins of human disease.</strong></li>
+      <li><strong>Uses in research and clinical practice.</strong></li>
+    </ol>
+  </div>
+</div>
