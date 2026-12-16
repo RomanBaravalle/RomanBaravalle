@@ -12,8 +12,13 @@
   <p class="fold-lead">{{ ml_text }}</p>
   {% if ml.action and ml.action != "" %}
   <iframe name="signup-frame" title="Signup" hidden></iframe>
-  <form class="signup-form" action="{{ ml.action }}" method="post" target="signup-frame"
-        onsubmit="var f=this; setTimeout(function(){ f.hidden=true; f.nextElementSibling.hidden=false; }, 300);">
+  {% comment %}
+    Bot protection: the form URL is stored reversed (so it isn't in the HTML as a plain
+    URL) and only set by the script below. Submissions that fill the hidden "website"
+    field or arrive under 2 seconds after page load are dropped; the bot still sees the thank-you.
+  {% endcomment %}
+  <form class="signup-form" method="post" target="signup-frame"
+        data-endpoint="{{ ml.action | split: '' | reverse | join: '' }}">
     {% if ml.name_field and ml.name_field != "" %}
     <label for="signup-name" class="visually-hidden">Name</label>
     <input id="signup-name" type="text" name="{{ ml.name_field }}" placeholder="Name" autocomplete="name" required>
@@ -22,9 +27,30 @@
     <input id="signup-email" type="email" name="{{ ml.email_field }}" placeholder="you@example.com" autocomplete="email" required
            pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Please enter a valid email, like you@example.com">
     {% if include.tag and ml.tag_field and ml.tag_field != "" %}<input type="hidden" name="{{ ml.tag_field }}" value="{{ include.tag }}">{% endif %}
+    <div aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
+      <label for="signup-website">Website</label>
+      <input id="signup-website" type="text" name="website" tabindex="-1" autocomplete="off">
+    </div>
     <button type="submit">Join the waitlist</button>
   </form>
   <p class="fold-lead signup-thanks" hidden><strong>You’re on the waitlist!</strong> I’ll email you as soon as enrollment opens.</p>
+  <script>
+    (function () {
+      var form = document.currentScript.parentNode.querySelector('.signup-form');
+      var loadedAt = Date.now();
+      form.addEventListener('submit', function (e) {
+        var trap = form.querySelector('[name="website"]');
+        var isBot = trap.value !== '' || Date.now() - loadedAt < 2000;
+        if (isBot) {
+          e.preventDefault();
+        } else {
+          trap.disabled = true; // keep the decoy field out of the Google Form post
+          form.action = form.dataset.endpoint.split('').reverse().join('');
+        }
+        setTimeout(function () { form.hidden = true; form.nextElementSibling.hidden = false; }, 300);
+      });
+    })();
+  </script>
   {% else %}
   <a class="signup-button" href="mailto:{{ site.email }}?subject={{ ml_subject | uri_escape }}">Join the waitlist by email</a>
   {% endif %}
